@@ -1,18 +1,16 @@
 {
   "id": "101domain-mcp-adapter",
-  "name": "101domain MCP Adapter",
-  "description": "Use the official 101domain MCP service through a protected API key.",
+  "name": "101domain MCP",
+  "description": "Reach 101domain's hosted MCP server to look up and manage domains.",
   "version": "0.1.0",
   "configSchema": {
     "type": "object",
-    "required": [
-      "apiKey"
-    ],
     "properties": {
       "apiKey": {
         "anyOf": [
           {
-            "type": "string"
+            "type": "string",
+            "description": "API key as plain text. Prefer a SecretRef."
           },
           {
             "type": "object",
@@ -36,20 +34,28 @@
           }
         ]
       }
-    }
+    },
+    "additionalProperties": false
   },
   "activation": {
-    "onStartup": true
+    "onStartup": false
   },
-  "configContracts": {
-    "secretInputs": {
-      "paths": [
-        {
-          "path": "apiKey",
-          "expected": "string",
-          "ownerKind": "capability"
-        }
-      ]
+  "skills": [
+    "./skills"
+  ],
+  "categories": [
+    "research"
+  ],
+  "recommendedPrompts": [
+    "List what the 101domain tools can do on my account.",
+    "Check whether example.com is available to register at 101domain.",
+    "Show the domains on my 101domain account and when each one expires."
+  ],
+  "uiHints": {
+    "apiKey": {
+      "label": "101domain API key",
+      "help": "Use a SecretRef, or set the DOMAIN101_API_KEY environment variable. Some 101domain tools change the account, so create the key with only the access you want.",
+      "sensitive": true
     }
   },
   "contracts": {
@@ -57,5 +63,10 @@
       "101domain_mcp_catalog",
       "101domain_mcp_call"
     ]
+  },
+  "toolMetadata": {
+    "101domain_mcp_catalog": {
+      "replaySafe": true
+    }
   }
 }

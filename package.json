@@ -1,45 +1,77 @@
 {
-  "name": "openclaw-plugin-101domain-mcp",
+  "name": "@palewire/101domain-mcp",
   "version": "0.1.0",
-  "description": "OpenClaw tool plugin: reach the official 101domain MCP service with an API key held as a SecretRef.",
+  "description": "Reach 101domain's hosted MCP server from OpenClaw to look up and manage domains.",
   "license": "MIT",
+  "author": {
+    "name": "Ben Welsh",
+    "url": "https://palewi.re"
+  },
+  "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kip-claw/openclaw-101domain-mcp.git"
-  },
-  "keywords": [
-    "openclaw",
-    "openclaw-plugin",
-    "101domain",
-    "mcp",
-    "domains"
-  ],
-  "type": "module",
-  "scripts": {
-    "test": "vitest run --config ./vitest.config.js",
-    "plugin:validate": "openclaw plugins validate --entry ./src/index.js"
+    "url": "git+https://github.com/palewire/101domain-mcp.git"
   },
   "files": [
-    "src",
+    "dist",
+    "skills",
+    "assets",
     "openclaw.plugin.json",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "plugin:build": "npm run build && openclaw plugins build --entry ./dist/index.js",
+    "plugin:check": "npm run build && openclaw plugins build --entry ./dist/index.js --check && openclaw plugins validate --entry ./dist/index.js",
+    "lint": "oxlint --deny-warnings src",
+    "format": "oxfmt src",
+    "format:check": "oxfmt --check src",
+    "test": "vitest run --config ./vitest.config.ts",
+    "coverage": "vitest run --coverage --config ./vitest.config.ts",
+    "check": "npm run lint && npm run format:check && npm run plugin:check && npm run coverage"
+  },
   "peerDependencies": {
-    "openclaw": ">=2026.9.2"
+    "openclaw": ">=2026.12.18"
   },
   "dependencies": {
     "typebox": "^1.1.38"
   },
   "devDependencies": {
-    "openclaw": "2026.9.2",
-    "vitest": "^3.2.0"
+    "@vitest/coverage-v8": "^5.1.2",
+    "openclaw": "2026.12.18",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.89.0",
+    "typescript": "7.0.2",
+    "vitest": "^5.1.2"
   },
   "openclaw": {
     "extensions": [
-      "./src/index.js"
+      "./dist/index.js"
     ],
     "compat": {
-      "pluginApi": ">=2026.9.2"
+      "pluginApi": ">=2026.12.18"
+    },
+    "build": {
+      "openclawVersion": "2026.12.18"
+    },
+    "install": {
+      "clawhubSpec": "clawhub:@palewire/101domain-mcp",
+      "npmSpec": "@palewire/101domain-mcp",
+      "defaultChoice": "clawhub",
+      "minHostVersion": ">=2026.12.18"
     }
-  }
+  },
+  "homepage": "https://github.com/palewire/101domain-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/palewire/101domain-mcp/issues"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "openclaw-skill",
+    "101domain",
+    "mcp",
+    "domains"
+  ]
 }
